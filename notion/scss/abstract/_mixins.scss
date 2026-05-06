@@ -1,0 +1,70 @@
+@mixin clearfix {
+  &::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+}
+
+@mixin abscenter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+// MEDIA QUARY MANAGGEMENT
+
+/*
+
+0-600px: mobile
+600-900px: tablet
+900px and 1200px: Tablet landscape
+[l200 - 1800] is where out normal styles apply
+1200px and above: desktop
+
+*/
+
+@mixin respond-phone {
+  @media (max-width: 600px) {
+    @content;
+  }
+}
+
+/*
+brake points arguement choise:
+
+-phone
+-tablet-protrait
+-tablet-landscape
+-big-desktop
+
+
+ORDER : Base +  Typography > general Layout +  grid > page layout > Components
+
+*/
+@mixin respond($breakpoint) {
+  @if $breakpoint == phone {
+    @media only screen and (max-width: 37.5em) {
+      @content;
+    }
+  }
+
+  @if $breakpoint == tablet-portrait {
+    @media only screen and (max-width: 56.25em) {
+      @content;
+    }
+  }
+
+  @if $breakpoint == tablet-landscape {
+    @media only screen and (max-width: 75em) {
+      @content;
+    }
+  }
+
+  @if $breakpoint == big-desktop {
+    @media only screen and (min-width: 112.5em) {
+      @content;
+    }
+  }
+}

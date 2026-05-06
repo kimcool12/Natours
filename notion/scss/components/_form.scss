@@ -1,0 +1,149 @@
+.form {
+  &__group:not(:last-child) {
+    margin-bottom: 1rem;
+  }
+
+  &__input {
+    font-size: 1.5rem;
+    padding: 1.5rem 2rem;
+    font-family: inherit;
+
+    border-radius: 2px;
+    background-color: rgba($color-white, 0.5);
+    border: none;
+    border-bottom: 3px solid transparent;
+    width: 90%;
+    display: block;
+    transition: all 0.4s;
+
+    @include respond(tablet-portrait) {
+      width: 100%;
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 1rem 2rem rgba($color-black, 0.1);
+      border-bottom: 3px solid $color-primary-dark;
+    }
+    &:focus:invalid {
+      border-bottom: 3px solid $color-secondary-medium;
+    }
+
+    &::-webkit-input-placeholder {
+      color: $color-gray-dark-2;
+    }
+  }
+
+  &__label {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-left: 2rem;
+    margin-top: 1.6rem;
+    display: block;
+    transition: all 0.6s;
+  }
+  &__input:placeholder-shown + &__label {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4rem);
+  }
+
+  &__radio-group {
+    width: 49%;
+    display: inline-block;
+
+    @include respond(tablet-portrait) {
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+  }
+  &__radio-input {
+    display: none;
+  }
+  &__radio-label {
+    font-size: $default-font-size;
+    cursor: pointer;
+    position: relative;
+    padding-left: 3rem;
+  }
+
+  &__radio-button {
+    height: 2.4rem;
+    width: 2.4rem;
+    border: 5px solid $color-primary-dark;
+    border-radius: 50%;
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    &::after {
+      content: "";
+      display: block;
+      height: 1.3rem;
+      width: 1.3rem;
+      border-radius: 50%;
+      background-color: $color-primary-dark;
+
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+  }
+
+  &__radio-input:checked + &__radio-label &__radio-button::after {
+    opacity: 1;
+  }
+
+  //Booking button
+
+  &__group {
+    &-btn {
+      cursor: pointer;
+      margin-top: 1.5rem;
+      border: none;
+      background-color: $color-primary-dark;
+      display: inline-block;
+      text-decoration: none;
+      text-transform: uppercase;
+      padding: 11px 25px;
+      height: 40px;
+      width: 160px;
+      display: inline-block;
+      border-radius: 100px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      position: relative;
+      transition: all 0.2s;
+
+      &:hover,
+      &:active {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba($color-black, 0.2);
+      }
+
+      &::after {
+        content: "";
+        display: inline-block;
+        height: 100%;
+        width: 100%;
+        border-radius: 100px;
+        background-color: $color-primary-dark;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        transition: all 0.5s;
+      }
+
+      &:hover::after {
+        transform: scale(1.5);
+        opacity: 0;
+      }
+    }
+  }
+}
